@@ -157,12 +157,14 @@ def main() -> None:
             ),
             tools=[audit_submission, deadline_status],
             forced_tools=["audit_submission", "deadline_status"],
-            session_id="shipcheck-demo",
+            session_id="shipcheck-demo-20261218b",
         ) as agent:
+            repo_abs = str(Path(repo_path).resolve())
             result = agent.run(
-                f"Audit the submission in {repo_path}. "
+                f"Audit the hackathon submission at repo_path {repo_abs}. "
+                "Copy that repo_path exactly, character for character. "
                 "Are we ready to submit?",
-                timeout_seconds=120,
+                timeout_seconds=600,
             )
             print(result.text)
             print(f"session={result.session_id}")

@@ -27,6 +27,20 @@ Deterministic audit without a model (CI / quick check — not a model run):
 SHIPCHECK_TOOLS_ONLY=1 python app.py ./sample-broken-repo
 ```
 
+### No Portal key? Tiny local model path (what we demoed)
+
+```bash
+pip install llama-cpp-python   # CPU wheel
+# Qwen2.5-0.5B-Instruct Q4_K_M GGUF (~0.5 GB) from Hugging Face,
+# served behind a minimal Ollama-compatible shim on 127.0.0.1:11434
+openminion config init --provider ollama   # model qwen2.5:0.5b
+no_proxy=127.0.0.1,localhost python app.py .
+```
+
+Honest limit: with a 0.5B judge the turn ends "closure judgment
+unavailable" after the forced tools execute; the deterministic verdict
+above is the reproducible output. A Portal/bigger model closes cleanly.
+
 ## How it works
 
 - The model must call two read-only tools (`forced_tools`):
@@ -41,9 +55,10 @@ SHIPCHECK_TOOLS_ONLY=1 python app.py ./sample-broken-repo
 
 ## Demo
 
-1–5 minute demo video: (link added before submission — the audit of
-`sample-broken-repo` returning NO-GO, then this repo returning GO,
-with a real model-backed run, provider + model labeled on screen.)
+1–5 minute demo video: [`docs/demo/shipcheck-demo.mp4`](docs/demo/shipcheck-demo.mp4)
+(110 seconds, voice-over + burned captions — audit of `sample-broken-repo`
+returning NO-GO 15/100, then this repo returning GO 100/100, plus the real
+model-backed run with provider + model labeled on screen.)
 
 ## Building Blocks Tested
 
