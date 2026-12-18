@@ -1,0 +1,7 @@
+name: shipcheck
+version: 0.1.0
+license: MIT
+sdk: openminion==0.1.25
+category: apps
+description: OpenMinion agent that audits hackathon submissions and returns a GO/NO-GO verdict before the deadline.
+repository: https://github.com/sayfmuhammad863/cortensor-shipcheck
