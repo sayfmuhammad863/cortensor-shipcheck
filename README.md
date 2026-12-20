@@ -18,7 +18,7 @@ openminion setup --no-chat        # pick a real provider (Portal/Ollama/…)
 openminion doctor --check-turn
 python app.py                     # audit this repo
 python app.py ./sample-broken-repo  # audit the intentionally broken sample
-python -m pytest test_app.py -q   # tool logic tests, no model needed
+python -m pytest test_app.py -q   # tool logic tests, no model/SDK needed
 ```
 
 Deterministic audit without a model (CI / quick check — not a model run):

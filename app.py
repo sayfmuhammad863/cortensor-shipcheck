@@ -17,7 +17,22 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from openminion import Agent, ProviderError, TurnTimeoutError, tool
+try:
+    from openminion import Agent, ProviderError, TurnTimeoutError, tool
+except ModuleNotFoundError:  # deterministic tools/tests run without the SDK
+    Agent = None
+
+    class ProviderError(Exception):
+        code = "sdk_missing"
+        message = "openminion is not installed"
+
+    class TurnTimeoutError(Exception):
+        pass
+
+    def tool(*_args, **_kwargs):
+        def wrap(fn):
+            return fn
+        return wrap
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "deadlines.json"
@@ -146,6 +161,11 @@ def main() -> None:
         print(audit_submission(repo_path))
         print(deadline_status())
         return
+    if Agent is None:
+        print("openminion SDK not installed; run: pip install -r "
+              "requirements.txt, or set SHIPCHECK_TOOLS_ONLY=1 for the "
+              "deterministic audit without a model.")
+        raise SystemExit(1)
     try:
         with Agent(
             instructions=(
